@@ -1,0 +1,16 @@
+^.*\.Rproj$
+^\.gitignore$
+^\.Rhistory$
+^\.RData$
+^\.Ruserdata$
+^\.Rproj\.user$
+^\.Renviron$
+^\.Rprofile$
+^\.httr-oauth$
+^ngquantr_[0-9.]+\.tar\.gz$
+^LICENSE\.md$
+^.*\.Rcheck$
+^temp$
+^tmp$
+^check-out$
+^check-out.*$
