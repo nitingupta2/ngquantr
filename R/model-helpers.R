@@ -159,6 +159,17 @@ portfolio_returns <- function(xtReturns, xtWeights, univID, transCostPercent) {
 
     xtWeights <- xtWeights %>% na.omit()
 
+    firstReturnDate <- first(index(xtReturns))
+    lastReturnDate <- last(index(xtReturns))
+    xtWeights <- xtWeights[index(xtWeights) >= firstReturnDate & index(xtWeights) <= lastReturnDate, ]
+
+    if (nrow(xtWeights) == 0L) {
+        stop("No portfolio weights overlap the return series date range.", call. = FALSE)
+    }
+
+    firstWeightDate <- first(index(xtWeights))
+    xtReturns <- xtReturns[index(xtReturns) >= firstWeightDate, ]
+
     # calculate monthly turn over
     lPortfolio <- Return.portfolio(R = xtReturns, weights = xtWeights, verbose = TRUE)
     beginWeights <- lPortfolio$BOP.Weight

@@ -14,3 +14,5 @@
 ^tmp$
 ^check-out$
 ^check-out.*$
+^\.positai$
+^\.claude$
