@@ -71,6 +71,10 @@ strategy_write_results(sim, strategyID = "Keller", univID = "DAA", weightMethod 
 strategy_write_index_vami(sim, univID = "DAA")
 ```
 
+## Developer Onboarding
+
+New contributors should start with the local interactive guide at [`docs/onboarding_guide.html`](docs/onboarding_guide.html). It includes a repo map, workflow diagrams, common change paths, and clickable source previews.
+
 ## API Guide and Function Map
 
 A proposed package architecture and function-name map is available at [`docs/api-guide.html`](docs/api-guide.html). The guide keeps DB writes tied to the existing stored procedures and documents the special write rules that must be preserved.

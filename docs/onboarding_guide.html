@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ngquantr Developer Onboarding</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel2: #eef6ff;
+      --ink: #1f2937;
+      --muted: #5b6b7f;
+      --line: #d6e0ea;
+      --link: #1d4ed8;
+      --blue: #2563eb;
+      --green: #0f8a5f;
+      --yellow: #8a6d00;
+      --orange: #c05621;
+      --purple: #7c3aed;
+      --cyan: #0e7490;
+      --red: #b91c1c;
+      --r: #276dc3;
+      --rd: #7c3aed;
+      --html: #e34c26;
+      --md: #5b6470;
+      --cfg: #a16207;
+      --code-bg: #101722;
+      --code-panel: #0b111b;
+      --code-ink: #edf2f7;
+      --code-line: #293648;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eef5ff 0, var(--bg) 300px);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--link); }
+    code, pre { font-family: Consolas, "Cascadia Mono", "Liberation Mono", Menlo, monospace; }
+    main { width: min(1180px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 80px; }
+    header { padding: 24px 0 18px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+    h1, h2, h3 { line-height: 1.2; margin: 0; }
+    h1 { font-size: 36px; letter-spacing: 0; color: #122033; }
+    h2 { font-size: 24px; margin-top: 34px; padding-top: 8px; color: #172033; }
+    h3 { font-size: 18px; margin-top: 20px; color: #223049; }
+    p { margin: 10px 0; }
+    .lede { color: var(--muted); max-width: 920px; font-size: 17px; }
+    .grid { display: grid; gap: 14px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 14px 0;
+      box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
+    }
+    .panel.soft { background: var(--panel2); border-color: #bfdbfe; }
+    .toc {
+      background: #ffffff;
+      border-color: #c7d6e8;
+    }
+    .toc h2 { margin-top: 0; padding-top: 0; }
+    .toc a {
+      --nav-bg: #edf4ff;
+      --nav-border: #b9d3ff;
+      --nav-text: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      margin: 6px 8px 6px 0;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 14px;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .toc a:nth-of-type(2) { --nav-bg: #ecfdf5; --nav-border: #9ee6c1; --nav-text: #047857; }
+    .toc a:nth-of-type(3) { --nav-bg: #f5f3ff; --nav-border: #c4b5fd; --nav-text: #6d28d9; }
+    .toc a:nth-of-type(4) { --nav-bg: #fff7ed; --nav-border: #fdba74; --nav-text: #b45309; }
+    .toc a:nth-of-type(5) { --nav-bg: #ecfeff; --nav-border: #67e8f9; --nav-text: #0e7490; }
+    .toc a:nth-of-type(6) { --nav-bg: #f1f5f9; --nav-border: #cbd5e1; --nav-text: #334155; }
+    .toc a:nth-of-type(7) { --nav-bg: #fefce8; --nav-border: #fde68a; --nav-text: #854d0e; }
+    .toc a:nth-of-type(8) { --nav-bg: #f0fdf4; --nav-border: #86efac; --nav-text: #166534; }
+    .toc a:nth-of-type(9) { --nav-bg: #fef2f2; --nav-border: #fecaca; --nav-text: #b91c1c; }
+    .toc a:nth-of-type(10) { --nav-bg: #f8fafc; --nav-border: #cbd5e1; --nav-text: #475569; }
+    .toc a:hover { transform: translateY(-1px); filter: saturate(1.08); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: #405066;
+      font-size: 12px;
+      margin: 3px 4px 3px 0;
+      background: #ffffff;
+    }
+    .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+    .tag.db::before { background: var(--blue); }
+    .tag.strategy::before { background: var(--purple); }
+    .tag.plot::before { background: var(--orange); }
+    .tag.check::before { background: var(--green); }
+    .step-list { counter-reset: step; list-style: none; padding-left: 0; margin: 10px 0 0; }
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding: 8px 0 8px 42px;
+      border-bottom: 1px solid #e7edf4;
+    }
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 7px;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: inline-grid; place-items: center;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .repo-map { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 12px; }
+    .folder {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .folder strong { color: #92400e; }
+    .file-search {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-size: 14px;
+    }
+    .file-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--cfg);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+      max-width: 100%;
+      transition: border-color .15s ease, transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .file-chip:hover { border-color: #8fb5e4; transform: translateY(-1px); background: #f8fbff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.11); }
+    .file-chip.r { border-left-color: var(--r); }
+    .file-chip.rd { border-left-color: var(--rd); }
+    .file-chip.html { border-left-color: var(--html); }
+    .file-chip.md { border-left-color: var(--md); }
+    .file-chip.config { border-left-color: var(--cfg); }
+    .file-chip .path { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; white-space: nowrap; }
+    .file-chip .desc { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+    .command {
+      display: block;
+      background: var(--code-bg);
+      border: 1px solid var(--code-line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      color: var(--code-ink);
+      margin: 10px 0;
+    }
+    .table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .table th, .table td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+    .table th { color: #334155; background: #f1f5f9; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+    .flow .node {
+      --diagram-bg: #f8fafc;
+      --diagram-line: #cbd5e1;
+      --diagram-accent: #64748b;
+      border: 1px solid var(--diagram-line);
+      border-top: 4px solid var(--diagram-accent);
+      background: var(--diagram-bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-width: 130px;
+      color: #243044;
+      box-shadow: 0 5px 16px rgba(31, 41, 55, 0.06);
+    }
+    .flow .node:nth-of-type(1) { --diagram-bg: #eff6ff; --diagram-line: #93c5fd; --diagram-accent: #2563eb; }
+    .flow .node:nth-of-type(2) { --diagram-bg: #ecfdf5; --diagram-line: #86efac; --diagram-accent: #0f8a5f; }
+    .flow .node:nth-of-type(3) { --diagram-bg: #f5f3ff; --diagram-line: #c4b5fd; --diagram-accent: #7c3aed; }
+    .flow .node:nth-of-type(4) { --diagram-bg: #fff7ed; --diagram-line: #fdba74; --diagram-accent: #c05621; }
+    .flow .node:nth-of-type(5) { --diagram-bg: #ecfeff; --diagram-line: #67e8f9; --diagram-accent: #0e7490; }
+    .flow .node:nth-of-type(6) { --diagram-bg: #fefce8; --diagram-line: #fde68a; --diagram-accent: #a16207; }
+    .flow .node code { color: #334155; background: rgba(255,255,255,0.6); padding: 1px 3px; border-radius: 4px; }
+    .flow .arrow { color: #64748b; font-weight: 800; }
+    .mermaid-source {
+      background: #f8fafc;
+      border: 1px dashed #9db1c7;
+      border-left: 5px solid #2563eb;
+      border-radius: 8px;
+      color: #263244;
+      padding: 12px 14px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .drawer {
+      position: fixed;
+      inset: 0;
+      display: none;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 50;
+    }
+    .drawer.open { display: block; }
+    .drawer-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: min(960px, 100%);
+      height: 100%;
+      background: var(--code-panel);
+      color: var(--code-ink);
+      border-left: 1px solid var(--code-line);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      box-shadow: -20px 0 45px rgba(15, 23, 42, 0.35);
+    }
+    .drawer-head { padding: 14px 16px; border-bottom: 1px solid var(--code-line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer-title { min-width: 0; }
+    .drawer-title strong { display: block; font-family: Consolas, "Cascadia Mono", monospace; overflow-wrap: anywhere; }
+    .drawer-title span { color: #9aa8ba; font-size: 13px; }
+    .drawer-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn {
+      border: 1px solid #3b4a60;
+      background: #17243a;
+      color: var(--code-ink);
+      border-radius: 7px;
+      padding: 7px 10px;
+      text-decoration: none;
+      cursor: pointer;
+      font: inherit;
+    }
+    .btn:hover { background: #223553; }
+    .code-wrap { overflow: auto; }
+    .code-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.48; }
+    .code-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); min-height: 21px; }
+    .line-number { color: #6d7f91; text-align: right; padding: 0 12px 0 8px; user-select: none; border-right: 1px solid rgba(255,255,255,0.08); }
+    .code-text { white-space: pre; padding-left: 12px; min-width: max-content; }
+    .tok-comment { color: #6a9955; }
+    .tok-string { color: #ce9178; }
+    .tok-keyword { color: #c586c0; }
+    .tok-fn { color: #dcdcaa; }
+    .tok-num { color: #b5cea8; }
+    .tok-tag { color: #569cd6; }
+    .tok-attr { color: #9cdcfe; }
+    .empty { color: var(--muted); font-style: italic; padding: 20px; }
+    @media (max-width: 880px) {
+      .grid.two, .grid.three, .repo-map { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+      main { width: min(100% - 24px, 1180px); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ngquantr Developer Onboarding</h1>
+    <p class="lede">A local-first guide for working on the ngquantr R package: SQL Server market-data access, return analytics, strategy simulation, database writes, and financial plotting.</p>
+    <div>
+      <span class="tag db">SQL Server + RODBC</span>
+      <span class="tag strategy">Strategy simulation</span>
+      <span class="tag plot">ggplot2 + highcharter</span>
+      <span class="tag check">R package checks</span>
+    </div>
+  </header>
+
+  <nav class="panel toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <a href="#start">Start Here</a>
+    <a href="#map">Repo Map</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#workflows">Workflows</a>
+    <a href="#files">Source Previews</a>
+    <a href="#config">Configuration</a>
+    <a href="#testing">Run and Test</a>
+    <a href="#change">Where To Change X</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#checklist">Checklist</a>
+  </nav>
+
+  <section id="landing" class="panel soft">
+    <h2>What This Repo Does</h2>
+    <p><strong>ngquantr</strong> is a private quantitative research package. It provides reusable helpers to read market and strategy data from SQL Server, download selected external market data, compute returns and performance metrics, simulate tactical allocation strategies, write reviewed outputs back to the database, and produce ggplot2/highcharter charts.</p>
+    <p>The package is optimized for interactive research in RStudio. Its <code>DESCRIPTION</code> intentionally attaches a broad workflow stack so downstream analysis scripts can use common tidyverse, plotting, and finance helpers after <code>library(ngquantr)</code>.</p>
+  </section>
+
+  <section id="start">
+    <h2>Start Here</h2>
+    <div class="grid two">
+      <div class="panel">
+        <h3>New Developer Path</h3>
+        <ol class="step-list">
+          <li>Open <code>ngquantr.Rproj</code> in RStudio or set the working directory to the repo root.</li>
+          <li>Read <code>README.md</code>, <code>DESCRIPTION</code>, and <code>NAMESPACE</code> to understand dependencies and exports.</li>
+          <li>Review <code>R/db-connection.R</code>, <code>R/db-utils.R</code>, <code>R/dbReads.R</code>, and <code>R/dbWrites.R</code> before changing database behavior.</li>
+          <li>Review <code>R/helpers.R</code> and <code>R/model-helpers.R</code> before changing return math or strategy plumbing.</li>
+          <li>Run parse checks and <code>R CMD check</code> before committing package changes.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Fast Mental Model</h3>
+        <p><code>db_read_*</code> gets data into analysis shape. <code>returns_*</code> and <code>performance_*</code> transform and summarize it. <code>strategy_*</code> functions create portfolio returns and weights. <code>plot_*</code> functions visualize outputs. <code>db_write_*</code> and strategy write helpers persist reviewed results through stored procedures.</p>
+        <pre class="command">library(ngquantr)
+returns <- db_read_benchmark_returns(c("SP500TR", "R2000TR"))
+performance_latest(returns, lPastYears = list("ALL", 10, 5, 1))</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>Repo Map</h2>
+    <div class="repo-map">
+      <div class="folder"><strong>R/</strong><p>Implementation modules grouped by database access, returns, strategies, plotting, themes, snapshots, and EDA.</p></div>
+      <div class="folder"><strong>man/</strong><p>Manual pages for grouped help topics such as <code>?ngquantr_db</code>, <code>?ngquantr_returns</code>, and <code>?ngquantr_strategies</code>.</p></div>
+      <div class="folder"><strong>docs/</strong><p>Local HTML guides. This onboarding guide loads <code>docs/code_payload.js</code> for source previews.</p></div>
+      <div class="folder"><strong>Root files</strong><p><code>DESCRIPTION</code>, <code>NAMESPACE</code>, <code>README.md</code>, <code>.Rbuildignore</code>, <code>.gitignore</code>, and <code>ngquantr.Rproj</code>.</p></div>
+    </div>
+
+    <table class="table">
+      <thead><tr><th>Area</th><th>Files</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Package metadata</td><td><code>DESCRIPTION</code>, <code>NAMESPACE</code></td><td>Dependencies are broad by design. Exports use <code>exportPattern</code>, so alpha-starting functions become public.</td></tr>
+        <tr><td>Database</td><td><code>R/db-connection.R</code>, <code>R/db-utils.R</code>, <code>R/dbReads.R</code>, <code>R/dbWrites.R</code></td><td>RODBC connection, query helpers, stored-procedure writes, <code>tempTbl</code> staging.</td></tr>
+        <tr><td>Market data and returns</td><td><code>R/helpers.R</code>, <code>R/snapshot.R</code></td><td>Yahoo/FRED helpers, return aggregation, performance metrics, recession intervals, symbol helpers.</td></tr>
+        <tr><td>Strategy engine</td><td><code>R/model-helpers.R</code>, <code>R/strategies-*.R</code></td><td>Rebalance endpoints, portfolio returns/weights, strategy families, write-back helpers.</td></tr>
+        <tr><td>Charts and themes</td><td><code>R/plotting.R</code>, <code>R/plotting_hc.R</code>, <code>R/scales.R</code>, <code>R/theme_*.R</code></td><td>ggplot2/highcharter charts, palettes, ggplot themes.</td></tr>
+        <tr><td>Documentation</td><td><code>README.md</code>, <code>man/*.Rd</code>, <code>docs/api-guide.html</code></td><td>README for users, Rd pages for R help, HTML guides for architecture and onboarding.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="architecture">
+    <h2>Architecture</h2>
+    <div class="panel">
+      <h3>Layered Package View</h3>
+      <div class="flow" aria-label="Architecture flow">
+        <div class="node">External data<br><code>Yahoo/FRED</code></div><span class="arrow">-></span>
+        <div class="node">SQL Server<br><code>MarketData</code></div><span class="arrow">-></span>
+        <div class="node">DB readers<br><code>db_read_*</code></div><span class="arrow">-></span>
+        <div class="node">Returns and metrics<br><code>returns_*</code></div><span class="arrow">-></span>
+        <div class="node">Strategies<br><code>strategy_*</code></div><span class="arrow">-></span>
+        <div class="node">Plots and writes<br><code>plot_*</code>, <code>db_write_*</code></div>
+      </div>
+      <p>Mermaid source for the same architecture, kept local and dependency-free:</p>
+      <pre class="mermaid-source">graph LR
+  Yahoo[Yahoo/FRED data] --> Helpers[R/helpers.R]
+  SQL[(SQL Server MarketData)] --> Reads[R/dbReads.R]
+  Reads --> Returns[Return and performance helpers]
+  Helpers --> Returns
+  Returns --> Strategies[R/strategies-*.R]
+  Strategies --> Plots[R/plotting*.R]
+  Strategies --> Writes[R/dbWrites.R]
+  Writes --> SQL</pre>
+    </div>
+
+    <div class="grid two">
+      <div class="panel">
+        <h3>Database Contract</h3>
+        <p>DB writes must continue to stage rows in <code>tempTbl</code> and call existing stored procedures. The package does not create those procedures or replace the database contract.</p>
+      </div>
+      <div class="panel">
+        <h3>Yahoo Download Constraint</h3>
+        <p>Historical Yahoo helpers intentionally query one security at a time. Do not replace this with batch calls unless the API/usage contract is deliberately changed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflows">
+    <h2>Common Workflows</h2>
+    <div class="grid two">
+      <div class="panel">
+        <h3>DB Read To Analysis</h3>
+        <pre class="mermaid-source">graph TD
+  A[db_connection_string] --> B[.db_with_connection]
+  B --> C[db_read_equity_returns]
+  B --> D[db_read_benchmark_returns]
+  C --> E[returns_monthly / performance_metrics]
+  D --> E
+  E --> F[plot_performance_hc]</pre>
+      </div>
+      <div class="panel">
+        <h3>Strategy Simulation To Persistence</h3>
+        <pre class="mermaid-source">graph TD
+  A[strategy_config] --> B[rebalance_endpoints]
+  B --> C[strategy_daa or strategy_*]
+  C --> D[dfPortfolio + dfWeights]
+  D --> E[plot_performance_hc]
+  D --> F[strategy_write_results]
+  F --> G[db_write_strategy_returns]
+  F --> H[db_write_strategy_weights]</pre>
+      </div>
+      <div class="panel">
+        <h3>Yahoo Market Data</h3>
+        <p><code>market_get_ohlc_returns()</code>, <code>market_get_daily_returns()</code>, and <code>market_get_capital_gains()</code> loop over symbols sequentially. Symbols containing <code>/</code> are treated as local DB-backed securities.</p>
+      </div>
+      <div class="panel">
+        <h3>Package Verification</h3>
+        <pre class="command">Rscript -e "for (f in list.files('R', pattern='[.]R$', full.names=TRUE)) parse(f)"
+R CMD build . --no-build-vignettes
+R CMD check --no-manual --no-build-vignettes --install-args=--no-lock ngquantr_0.1.0.tar.gz</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="files">
+    <h2>Source Previews</h2>
+    <p>Click a file chip to open the source drawer. The drawer renders actual source from <code>docs/code_payload.js</code> with line numbers and lightweight syntax coloring.</p>
+    <input id="fileSearch" class="file-search" type="search" placeholder="Filter files, for example db, strategy, plotting, DESCRIPTION...">
+    <div id="fileGroups"></div>
+  </section>
+
+  <section id="config">
+    <h2>Configuration, Storage, And APIs</h2>
+    <div class="grid three">
+      <div class="panel">
+        <h3>Dependencies</h3>
+        <p><code>DESCRIPTION</code> lists a broad <code>Depends</code> set so interactive workflows get tidyverse, tidyquant, plotting, DB, and helper packages attached when <code>library(ngquantr)</code> runs.</p>
+      </div>
+      <div class="panel">
+        <h3>Database</h3>
+        <p><code>R/db-connection.R</code> owns the SQL Server connection string. Password lookup uses <code>keyring</code>. Reads use <code>RODBC::sqlQuery()</code>; writes use <code>RODBC::sqlSave()</code>, <code>tempTbl</code>, and stored procedures.</p>
+      </div>
+      <div class="panel">
+        <h3>Public API</h3>
+        <p><code>NAMESPACE</code> exports alpha-starting functions. Keep helper internals dot-prefixed when they should stay internal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testing">
+    <h2>Run, Test, And Build</h2>
+    <div class="grid two">
+      <div class="panel">
+        <h3>Run Locally</h3>
+        <pre class="command">install.packages(".", repos = NULL, type = "source")
+library(ngquantr)
+?ngquantr
+?ngquantr_db
+?ngquantr_strategies</pre>
+        <p>In RStudio, use Build -> Install Package for the normal local install loop.</p>
+      </div>
+      <div class="panel">
+        <h3>Tests</h3>
+        <p>There is currently no <code>tests/</code> directory. Use parse checks, package install, examples that do not require live DB access, and <code>R CMD check</code> as the baseline. Add focused tests when changing shared math, SQL construction, or strategy output shape.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="change">
+    <h2>Where To Change X</h2>
+    <table class="table">
+      <thead><tr><th>Task</th><th>Start Here</th><th>Watch Outs</th></tr></thead>
+      <tbody>
+        <tr><td>Change SQL connection behavior</td><td><code>R/db-connection.R</code>, <code>R/db-utils.R</code></td><td>Do not break <code>.db_with_connection()</code>, which many read/write helpers rely on.</td></tr>
+        <tr><td>Add or change a DB read</td><td><code>R/dbReads.R</code>, <code>R/db-utils.R</code></td><td>Validate identifiers and escape literals. Preserve wide output defaults where established.</td></tr>
+        <tr><td>Add or change a DB write</td><td><code>R/dbWrites.R</code>, <code>R/model-helpers.R</code></td><td>Preserve <code>tempTbl</code> staging, column coercion, stored procedures, and special cases.</td></tr>
+        <tr><td>Change Yahoo/FRED data helpers</td><td><code>R/helpers.R</code>, <code>R/snapshot.R</code></td><td>Yahoo historical stock prices should keep one-security-at-a-time requests.</td></tr>
+        <tr><td>Change return metrics</td><td><code>R/helpers.R</code></td><td>Be careful with annualization, NA handling, date aggregation, and output shape.</td></tr>
+        <tr><td>Add or change a strategy</td><td><code>R/model-helpers.R</code>, <code>R/strategies-*.R</code></td><td>Verify date windows, rebalance dates, risk-free joins, leverage/margin behavior, and weights.</td></tr>
+        <tr><td>Change plots</td><td><code>R/plotting.R</code>, <code>R/plotting_hc.R</code>, <code>R/scales.R</code></td><td>Keep ggplot and highcharter APIs consistent where practical.</td></tr>
+        <tr><td>Change docs</td><td><code>README.md</code>, <code>man/*.Rd</code>, <code>docs/*.html</code></td><td>Update this guide when new modules or workflows are added.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <div class="grid two">
+      <div class="panel"><h3><code>%&gt;%</code> Not Found</h3><p>The package attaches <code>magrittr</code> and tidyverse dependencies via <code>DESCRIPTION</code>. Reinstall the package and restart R if the pipe is missing.</p></div>
+      <div class="panel"><h3>DB Identifier Errors</h3><p><code>.db_validate_identifier()</code> rejects unsafe table names. Use simple SQL identifiers for <code>tableName</code> arguments.</p></div>
+      <div class="panel"><h3>RStudio Recursive Error Messages</h3><p>Errors mentioning unimplemented type 29 during wrapup often come from the R session/package state around <code>rlang</code>/<code>cli</code>. Restart R and rebuild packages if load errors look unrelated to the ngquantr call.</p></div>
+      <div class="panel"><h3>R CMD Check Warnings</h3><p>Known local warnings include broad <code>Depends</code>, packages built under newer R versions, non-staged install from <code>--no-lock</code>, and offline repository index checks.</p></div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>New Contributor Checklist</h2>
+    <ul>
+      <li>Open the repo through <code>ngquantr.Rproj</code> or set the repo root as the working directory.</li>
+      <li>Install package dependencies listed in <code>DESCRIPTION</code>.</li>
+      <li>Confirm DB/keyring access before touching DB-backed workflows.</li>
+      <li>Run parse checks before and after editing shared R files.</li>
+      <li>Run <code>R CMD check</code> before pushing meaningful changes.</li>
+      <li>Keep Yahoo historical downloads sequential by security.</li>
+      <li>Keep DB writes on <code>tempTbl</code> plus existing stored procedures unless the database contract changes intentionally.</li>
+      <li>Update README, Rd pages, and HTML guides when public behavior changes.</li>
+      <li>Do not commit local RStudio/session files, package tarballs, <code>*.Rcheck</code>, or check output folders.</li>
+    </ul>
+  </section>
+</main>
+
+<div id="sourceDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="sourceTitle">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div class="drawer-title"><strong id="sourceTitle">Source</strong><span id="sourceMeta"></span></div>
+      <div class="drawer-actions">
+        <a id="rawLink" class="btn" href="#" target="_blank" rel="noopener">Open raw file</a>
+        <button id="copyBtn" class="btn" type="button">Copy path</button>
+        <button id="closeDrawer" class="btn" type="button">Close</button>
+      </div>
+    </div>
+    <div id="codeArea" class="code-wrap"></div>
+  </div>
+</div>
+
+<script src="code_payload.js"></script>
+<script>
+(function () {
+  const fileCards = [
+    { group: 'Package', path: 'DESCRIPTION', type: 'config', desc: 'Package metadata, Depends, Imports' },
+    { group: 'Package', path: 'NAMESPACE', type: 'config', desc: 'Export and import rules' },
+    { group: 'Package', path: 'README.md', type: 'md', desc: 'User-facing package overview' },
+    { group: 'Package', path: '.Rbuildignore', type: 'config', desc: 'Files excluded from package builds' },
+    { group: 'Package', path: '.gitignore', type: 'config', desc: 'Local files excluded from Git' },
+    { group: 'Database', path: 'R/db-connection.R', type: 'r', desc: 'SQL Server connection string' },
+    { group: 'Database', path: 'R/db-utils.R', type: 'r', desc: 'Connection wrapper, SQL escaping, temp writes' },
+    { group: 'Database', path: 'R/dbReads.R', type: 'r', desc: 'DB read helpers and universe reads' },
+    { group: 'Database', path: 'R/dbWrites.R', type: 'r', desc: 'DB write helpers and stored procedure calls' },
+    { group: 'Returns and Market Data', path: 'R/helpers.R', type: 'r', desc: 'Returns, performance, Yahoo/FRED helpers' },
+    { group: 'Returns and Market Data', path: 'R/snapshot.R', type: 'r', desc: 'Quote snapshot parsing' },
+    { group: 'Strategies', path: 'R/model-helpers.R', type: 'r', desc: 'Shared strategy and portfolio plumbing' },
+    { group: 'Strategies', path: 'R/strategies-ranking.R', type: 'r', desc: 'DAA, VAA, PAA, GEM, ADM, KDA, AAA' },
+    { group: 'Strategies', path: 'R/strategies-moving-average.R', type: 'r', desc: 'Moving-average momentum family' },
+    { group: 'Strategies', path: 'R/strategies-sector.R', type: 'r', desc: 'MomDual, FIP, FF10 and sector scoring' },
+    { group: 'Strategies', path: 'R/strategies-equal-weights.R', type: 'r', desc: 'Static/equal-weight strategies' },
+    { group: 'Strategies', path: 'R/strategies-mvo.R', type: 'r', desc: 'MVO and risk objective strategy' },
+    { group: 'Strategies', path: 'R/strategies-uis.R', type: 'r', desc: 'UIS strategy implementation' },
+    { group: 'Plots and EDA', path: 'R/plotting.R', type: 'r', desc: 'ggplot2 financial charts' },
+    { group: 'Plots and EDA', path: 'R/plotting_hc.R', type: 'r', desc: 'highcharter financial charts' },
+    { group: 'Plots and EDA', path: 'R/eda-plots.R', type: 'r', desc: 'Exploratory data analysis plots' },
+    { group: 'Plots and EDA', path: 'R/scales.R', type: 'r', desc: 'Palettes and ggplot scales' },
+    { group: 'Plots and EDA', path: 'R/theme_quant.R', type: 'r', desc: 'Default ggplot theme' },
+    { group: 'Plots and EDA', path: 'R/theme_poster.R', type: 'r', desc: 'Poster ggplot theme' },
+    { group: 'Docs', path: 'man/ngquantr-package.Rd', type: 'rd', desc: 'Package help landing page' },
+    { group: 'Docs', path: 'man/ngquantr-db.Rd', type: 'rd', desc: 'DB grouped help page' },
+    { group: 'Docs', path: 'man/ngquantr-strategies.Rd', type: 'rd', desc: 'Strategy grouped help page' },
+    { group: 'Docs', path: 'docs/api-guide.html', type: 'html', desc: 'API guide and function map' }
+  ];
+
+  const payload = window.NGQUANTR_CODE_PAYLOAD || {};
+  const groupsEl = document.getElementById('fileGroups');
+  const searchEl = document.getElementById('fileSearch');
+  const drawer = document.getElementById('sourceDrawer');
+  const sourceTitle = document.getElementById('sourceTitle');
+  const sourceMeta = document.getElementById('sourceMeta');
+  const codeArea = document.getElementById('codeArea');
+  const rawLink = document.getElementById('rawLink');
+  const closeDrawer = document.getElementById('closeDrawer');
+  const copyBtn = document.getElementById('copyBtn');
+  let currentPath = '';
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function rawHref(path) {
+    if (path.indexOf('docs/') === 0) return path.replace(/^docs\//, '');
+    return '../' + path;
+  }
+
+  function highlight(line, path) {
+    let html = escapeHtml(line);
+    if (/\.R$/.test(path)) {
+      html = html.replace(/(#.*)$/g, '<span class="tok-comment">$1</span>');
+      html = html.replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="tok-string">$1</span>');
+      html = html.replace(/\b(function|if|else|for|while|return|in|TRUE|FALSE|NULL|NA|NaN|Inf)\b/g, '<span class="tok-keyword">$1</span>');
+      html = html.replace(/\b([A-Za-z.][A-Za-z0-9._]*)\s*(&lt;-|=)\s*<span class="tok-keyword">function<\/span>/g, '<span class="tok-fn">$1</span> $2 <span class="tok-keyword">function</span>');
+      html = html.replace(/\b([0-9]+(?:\.[0-9]+)?)\b/g, '<span class="tok-num">$1</span>');
+    } else if (/\.html?$/.test(path)) {
+      html = html.replace(/(&lt;\/?[A-Za-z0-9-]+)/g, '<span class="tok-tag">$1</span>');
+      html = html.replace(/\b([A-Za-z-]+)=/g, '<span class="tok-attr">$1</span>=');
+      html = html.replace(/(&quot;.*?&quot;)/g, '<span class="tok-string">$1</span>');
+    } else if (/\.Rd$/.test(path)) {
+      html = html.replace(/(\\[A-Za-z]+)/g, '<span class="tok-keyword">$1</span>');
+      html = html.replace(/(&quot;.*?&quot;)/g, '<span class="tok-string">$1</span>');
+    } else if (/\.md$/.test(path)) {
+      html = html.replace(/^(#+\s.*)$/g, '<span class="tok-keyword">$1</span>');
+      html = html.replace(/(`[^`]+`)/g, '<span class="tok-string">$1</span>');
+    }
+    return html;
+  }
+
+  function renderCode(path) {
+    const value = payload[path];
+    if (typeof value !== 'string') {
+      codeArea.innerHTML = '<div class="empty">No plain string payload found for ' + escapeHtml(path) + '. Payload type: ' + escapeHtml(typeof value) + '.</div>';
+      return;
+    }
+    const lines = value.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+    const rows = lines.map(function (line, index) {
+      return '<div class="code-row"><span class="line-number">' + (index + 1) + '</span><span class="code-text">' + highlight(line, path) + '</span></div>';
+    }).join('');
+    codeArea.innerHTML = '<div class="code-table">' + rows + '</div>';
+  }
+
+  function openSource(path) {
+    currentPath = path;
+    const card = fileCards.find(function (item) { return item.path === path; });
+    sourceTitle.textContent = path;
+    sourceMeta.textContent = card ? card.desc : '';
+    rawLink.href = rawHref(path);
+    renderCode(path);
+    drawer.classList.add('open');
+  }
+
+  function closeSource() {
+    drawer.classList.remove('open');
+  }
+
+  function renderGroups(filterText) {
+    const q = (filterText || '').toLowerCase();
+    const grouped = {};
+    fileCards.forEach(function (card) {
+      const hay = (card.group + ' ' + card.path + ' ' + card.desc).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      if (!grouped[card.group]) grouped[card.group] = [];
+      grouped[card.group].push(card);
+    });
+
+    groupsEl.innerHTML = Object.keys(grouped).map(function (group) {
+      const chips = grouped[group].map(function (card) {
+        return '<button type="button" class="file-chip ' + card.type + '" data-file="' + escapeHtml(card.path) + '"><span><span class="path">' + escapeHtml(card.path) + '</span><span class="desc">' + escapeHtml(card.desc) + '</span></span></button>';
+      }).join('');
+      return '<div class="panel"><h3>' + escapeHtml(group) + '</h3><div class="file-grid">' + chips + '</div></div>';
+    }).join('') || '<div class="panel empty">No files match that filter.</div>';
+  }
+
+  groupsEl.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-file]');
+    if (button) openSource(button.getAttribute('data-file'));
+  });
+  searchEl.addEventListener('input', function () { renderGroups(searchEl.value); });
+  closeDrawer.addEventListener('click', closeSource);
+  drawer.addEventListener('click', function (event) { if (event.target === drawer) closeSource(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeSource(); });
+  copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard && currentPath) navigator.clipboard.writeText(currentPath);
+  });
+
+  renderGroups('');
+})();
+</script>
+</body>
+</html>
