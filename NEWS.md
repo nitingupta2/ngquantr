@@ -1,4 +1,4 @@
-# ngquantr 0.2.0
+# ngquantr 1.3.0
 
 * ngquantr now depends on its sibling package 'nglib' (>= 1.3.0), which is
   attached with it. The following were removed from ngquantr because 'nglib'
