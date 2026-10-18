@@ -134,7 +134,7 @@
 
   <section class="panel note">
     <h2 id="status">Status</h2>
-    <p>This document describes the optimized ngquantr API. The runtime API uses snake_case function names such as <code>db_read_equity_returns()</code>, <code>returns_monthly()</code>, and <code>strategy_daa()</code>. The mapping table below is a reference for updating scripts to the current names.</p>
+    <p>This document describes the optimized ngquantr API. The runtime API uses snake_case function names such as <code>db_read_equity_returns()</code>, <code>returns_monthly()</code>, and <code>strategy_daa()</code>. The mapping table below is a reference for updating scripts to the current names. Themes, palettes, color scales, EDA plots, <code>plot_correlations_gg()</code>, <code>correlation_reorder_matrix()</code> and the small data helpers (<code>find_mode()</code>, <code>%notin%</code>, <code>change_na_to()</code>, <code>median_by_grouping()</code>, <code>significant_digits()</code>, <code>pct_diff_lagging()</code>, <code>nearest_multiple()</code>, ...) now live in the sibling package <code>nglib</code>, which <code>ngquantr</code> attaches; their names below are unchanged.</p>
   </section>
 
   <nav class="panel toc" aria-label="Table of contents">
@@ -187,7 +187,7 @@
         <tr><td><code>R/strategy-engine.R</code></td><td>Reusable strategy runner, scoring, weight normalization, portfolio return calculation.</td><td><code>model-helpers.R</code>, strategy files</td></tr>
         <tr><td><code>R/strategies-*.R</code></td><td>Thin strategy definitions that call the shared engine.</td><td><code>strategies-*.R</code></td></tr>
         <tr><td><code>R/plots-gg.R</code>, <code>R/plots-hc.R</code></td><td>ggplot2 and highcharter plotting APIs with consistent names and arguments.</td><td><code>plotting.R</code>, <code>plotting_hc.R</code></td></tr>
-        <tr><td><code>R/eda.R</code></td><td>EDA plots and imputation helpers.</td><td><code>eda-plots.R</code>, <code>model-helpers.R</code></td></tr>
+        <tr><td><code>nglib</code> (sibling package)</td><td>EDA plots, ggplot2 themes, palettes, color scales, and imputation/data helpers.</td><td>Moved out of <code>eda-plots.R</code>, <code>scales.R</code>, <code>theme_*.R</code>, <code>model-helpers.R</code>, <code>helpers.R</code></td></tr>
         <tr><td><code>R/compat.R</code></td><td>Optional transition wrappers, deprecation messages, and argument translation.</td><td>New</td></tr>
       </tbody>
     </table>
@@ -274,8 +274,6 @@
         <tr><td><code>replaceByMonthChar()</code></td><td><code>replace_by_month_char()</code></td><td>Futures contract month-code helper.</td></tr>
         <tr><td><code>isMutualOrIndexFund()</code></td><td><code>is_mutual_or_index_fund()</code></td><td>Security classification helper.</td></tr>
         <tr><td><code>getSnapshot()</code></td><td><code>market_snapshot()</code></td><td>Quote snapshot helper.</td></tr>
-        <tr><td><code>getField()</code></td><td><code>snapshot_field()</code></td><td>Snapshot parsing helper.</td></tr>
-        <tr><td><code>getTradeTime()</code></td><td><code>snapshot_trade_time()</code></td><td>Snapshot trade time parser.</td></tr>
         <tr><td><code>getMonthlyReturns()</code></td><td><code>returns_monthly()</code></td><td>Current output shape preserved.</td></tr>
         <tr><td><code>getWeeklyReturns()</code></td><td><code>returns_weekly()</code></td><td>Current output shape preserved.</td></tr>
         <tr><td><code>getCalendarReturns()</code></td><td><code>returns_calendar()</code></td><td>Calendar table for reports and plots.</td></tr>
@@ -301,6 +299,7 @@
     </table>
 
     <h3>Strategies, Portfolio, and Modeling Helpers</h3>
+    <p>The modeling/imputation helpers (<code>find_most_common_value()</code>, <code>most_common_value_by_grouping()</code>, <code>median_by_grouping()</code>, <code>change_na_to*()</code>) are provided by <code>nglib</code>.</p>
     <table>
       <thead><tr><th>Previous Function</th><th>Current Function</th><th>Notes</th></tr></thead>
       <tbody>
@@ -351,6 +350,7 @@
     </table>
 
     <h3>Plots, EDA, Themes, and General Utilities</h3>
+    <p>EDA plots, themes, palettes, scales, <code>plot_correlations_gg()</code> and the general utilities in this table are provided by <code>nglib</code>.</p>
     <table>
       <thead><tr><th>Previous Function</th><th>Current Function</th><th>Notes</th></tr></thead>
       <tbody>

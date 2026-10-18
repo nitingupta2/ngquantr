@@ -6,8 +6,6 @@
 \alias{market_get_ohlc_returns}
 \alias{market_get_daily_returns}
 \alias{market_snapshot}
-\alias{snapshot_field}
-\alias{snapshot_trade_time}
 \title{Market Data Download and Quote Helpers}
 \description{
 Helpers for downloading or formatting market data from external sources and for

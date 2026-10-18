@@ -1,50 +1,3 @@
-#PRE: x is a numeric or character/factor vector
-#POST: returns the value that has the highest frequency, i.e. mode
-find_most_common_value <- function(x) {
-    ux <- unique(x)
-    ux[which.max(tabulate(match(x, ux)))]
-}
-
-# function to find most common values by grouping
-most_common_value_by_grouping <- function(dfInput, varsGrouping, varsMode) {
-    dfSummary <- dfInput %>%
-        select(one_of(c(varsGrouping, varsMode))) %>%
-        group_by_at(vars(varsGrouping)) %>%
-        summarise_at(vars(varsMode), find_mode)
-
-    return(dfSummary)
-}
-
-# function to find median values by grouping
-median_by_grouping <- function(dfInput, varsGrouping, varsMedian) {
-    dfSummary <- dfInput %>%
-        select(one_of(c(varsGrouping, varsMedian))) %>%
-        group_by_at(vars(varsGrouping)) %>%
-        summarise_at(vars(varsMedian), median, na.rm = T)
-
-    return(dfSummary)
-}
-
-# function to change NA values to that passed in the argument
-change_na_to <- function(x, value) {x = ifelse(is.na(x), value, x)}
-change_na_to_most_common_value <- function(x, value) {x = ifelse(is.na(x), find_most_common_value(x) %>% as.character(), x)}
-
-
-# Returns a numeric vector of indices matching the rebalance dates
-# getRebalanceEndPoints <- function(xtReturns, rebalanceFrequency = c("months","weeks"), rebalanceOffsetDays = 0) {
-#
-#     vEndPoints <- xts::endpoints(xtReturns, on = rebalanceFrequency[1])
-#
-#     last_value <- dplyr::last(vEndPoints)
-#
-#     vEndPoints <- vEndPoints + rebalanceOffsetDays
-#     vEndPoints[vEndPoints < 1] <- 1
-#     vEndPoints[vEndPoints > last_value] <- last_value
-#     vEndPoints <- unique(vEndPoints)
-#     return(vEndPoints)
-# }
-
-
 # Returns a numeric vector of indices matching the rebalance dates
 # signalOffsetDays - Number of days prior to month end (weekend) when the signal and weights are computed
 # rebalanceOffsetDays - Number of days after signal when the trade execution is done
@@ -133,8 +86,6 @@ strategy_config <- function(backtestStartDate, backtestEndDate,
     lParam$xtCumReturnsAll <- tk_xts(lParam$dfCumReturnsAll, date_var = Date, silent = TRUE)
 
     # Get rebalance end points
-    # lParam$vRebalanceEndPoints <- getRebalanceEndPoints(lParam$xtReturnsAll, lParam$rebalanceFrequency, signalOffsetDays)
-    # lParam$vRebalanceDates <- lParam$dfReturnsAll %>% slice(lParam$vRebalanceEndPoints) %>% pull(Date)
     lEndPoints <- rebalance_endpoints(lParam$xtReturnsAll, lParam$rebalanceFrequency, signalOffsetDays, rebalanceOffsetDays)
     lParam$vSignalEndPoints <- lEndPoints$Signal
     lParam$vRebalanceEndPoints <- lEndPoints$Rebalance
@@ -338,9 +289,6 @@ portfolio_weights_at_rebalance <- function(xtWeights, vSignalDates, backtestStar
     dfWeights <- xtWeights %>%
         tk_tbl(preserve_index = T, rename_index = "RebalanceDate") %>%
         mutate(SignalDate = vSignalDates[as.character(RebalanceDate)]) %>%
-        # mutate(Date = ceiling_date(SignalDate, unit = rebalanceFrequency, week_start = 1)) %>%
-        # dplyr::filter(Date >= backtestStartDate & Date <= backtestEndDate) %>%
-        # select(-Date) %>%
         dplyr::filter(SignalDate >= backtestStartDate & SignalDate <= backtestEndDate) %>%
         gather(SecurityID, Weight, -SignalDate, -RebalanceDate, na.rm = TRUE) %>%
         mutate(SecurityID = ifelse(SecurityID %in% vRiskFreeID, "Cash", SecurityID)) %>%
@@ -383,22 +331,3 @@ strategy_write_index_vami <- function(lSim, univID) {
 
   db_write_index_raw(dfIndex)
 }
-
-########################################################################################################################################
-
-# dfResults <- l1$dfPortfolio %>% rename(MomDual = Vanguard) %>%
-#     inner_join(l2$dfPortfolio %>% rename(FIP = Vanguard), by = "Date") %>%
-#     inner_join(l3$dfPortfolio, by = "Date")
-#
-# dateRange <- analysis_date_range(dfResults)
-#
-# dfResults <- db_read_risk_free_rates("TBILLS") %>%
-#     full_join(db_read_index_returns("SP500TR"), by = "Date") %>%
-#     full_join(dfResults, by = "Date") %>%
-#     filter(Date >= dateRange[1] & Date <= dateRange[2]) %>%
-#     mutate_if(is_bare_double, ~ replace_na(.x, 0)) %>%
-#     arrange(Date)
-#
-# plot_performance_hc(dfResults)
-# returns_calendar(dfResults)
-# performance_latest(dfResults, list("ALL", 10, 5, 1))

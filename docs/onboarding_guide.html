@@ -346,7 +346,7 @@ performance_latest(returns, lPastYears = list("ALL", 10, 5, 1))</pre>
         <tr><td>Database</td><td><code>R/db-connection.R</code>, <code>R/db-utils.R</code>, <code>R/dbReads.R</code>, <code>R/dbWrites.R</code></td><td>RODBC connection, query helpers, stored-procedure writes, <code>tempTbl</code> staging.</td></tr>
         <tr><td>Market data and returns</td><td><code>R/helpers.R</code>, <code>R/snapshot.R</code></td><td>Yahoo/FRED helpers, return aggregation, performance metrics, recession intervals, symbol helpers.</td></tr>
         <tr><td>Strategy engine</td><td><code>R/model-helpers.R</code>, <code>R/strategies-*.R</code></td><td>Rebalance endpoints, portfolio returns/weights, strategy families, write-back helpers.</td></tr>
-        <tr><td>Charts and themes</td><td><code>R/plotting.R</code>, <code>R/plotting_hc.R</code>, <code>R/scales.R</code>, <code>R/theme_*.R</code></td><td>ggplot2/highcharter charts, palettes, ggplot themes.</td></tr>
+        <tr><td>Charts and themes</td><td><code>R/plotting.R</code>, <code>R/plotting_hc.R</code></td><td>ggplot2/highcharter financial charts. Themes, palettes, scales and EDA plots come from <code>nglib</code>.</td></tr>
         <tr><td>Documentation</td><td><code>README.md</code>, <code>man/*.Rd</code>, <code>docs/api-guide.html</code></td><td>README for users, Rd pages for R help, HTML guides for architecture and onboarding.</td></tr>
       </tbody>
     </table>
@@ -480,7 +480,7 @@ library(ngquantr)
         <tr><td>Change Yahoo/FRED data helpers</td><td><code>R/helpers.R</code>, <code>R/snapshot.R</code></td><td>Yahoo historical stock prices should keep one-security-at-a-time requests.</td></tr>
         <tr><td>Change return metrics</td><td><code>R/helpers.R</code></td><td>Be careful with annualization, NA handling, date aggregation, and output shape.</td></tr>
         <tr><td>Add or change a strategy</td><td><code>R/model-helpers.R</code>, <code>R/strategies-*.R</code></td><td>Verify date windows, rebalance dates, risk-free joins, leverage/margin behavior, and weights.</td></tr>
-        <tr><td>Change plots</td><td><code>R/plotting.R</code>, <code>R/plotting_hc.R</code>, <code>R/scales.R</code></td><td>Keep ggplot and highcharter APIs consistent where practical.</td></tr>
+        <tr><td>Change plots</td><td><code>R/plotting.R</code>, <code>R/plotting_hc.R</code></td><td>Theme, palette and EDA changes belong in <code>nglib</code>. Keep ggplot and highcharter APIs consistent where practical.</td></tr>
         <tr><td>Change docs</td><td><code>README.md</code>, <code>man/*.Rd</code>, <code>docs/*.html</code></td><td>Update this guide when new modules or workflows are added.</td></tr>
       </tbody>
     </table>
@@ -548,12 +548,8 @@ library(ngquantr)
     { group: 'Strategies', path: 'R/strategies-equal-weights.R', type: 'r', desc: 'Static/equal-weight strategies' },
     { group: 'Strategies', path: 'R/strategies-mvo.R', type: 'r', desc: 'MVO and risk objective strategy' },
     { group: 'Strategies', path: 'R/strategies-uis.R', type: 'r', desc: 'UIS strategy implementation' },
-    { group: 'Plots and EDA', path: 'R/plotting.R', type: 'r', desc: 'ggplot2 financial charts' },
-    { group: 'Plots and EDA', path: 'R/plotting_hc.R', type: 'r', desc: 'highcharter financial charts' },
-    { group: 'Plots and EDA', path: 'R/eda-plots.R', type: 'r', desc: 'Exploratory data analysis plots' },
-    { group: 'Plots and EDA', path: 'R/scales.R', type: 'r', desc: 'Palettes and ggplot scales' },
-    { group: 'Plots and EDA', path: 'R/theme_quant.R', type: 'r', desc: 'Default ggplot theme' },
-    { group: 'Plots and EDA', path: 'R/theme_poster.R', type: 'r', desc: 'Poster ggplot theme' },
+    { group: 'Plots', path: 'R/plotting.R', type: 'r', desc: 'ggplot2 financial charts' },
+    { group: 'Plots', path: 'R/plotting_hc.R', type: 'r', desc: 'highcharter financial charts' },
     { group: 'Docs', path: 'man/ngquantr-package.Rd', type: 'rd', desc: 'Package help landing page' },
     { group: 'Docs', path: 'man/ngquantr-db.Rd', type: 'rd', desc: 'DB grouped help page' },
     { group: 'Docs', path: 'man/ngquantr-strategies.Rd', type: 'rd', desc: 'Strategy grouped help page' },

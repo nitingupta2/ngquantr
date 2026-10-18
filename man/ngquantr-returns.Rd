@@ -16,7 +16,6 @@
 \alias{returns_rolling_annualized_vec}
 \alias{returns_rolling_annualized}
 \alias{recession_intervals}
-\alias{correlation_reorder_matrix}
 \alias{performance_correlations_verbose}
 \alias{performance_correlations}
 \alias{performance_drawdowns}
@@ -56,7 +55,6 @@ when all observations in a period are missing.
   \item{\code{returns_rolling_annualized()}}{Compute rolling annualized returns for each series.}
   \item{\code{performance_correlations_verbose()}}{Return correlation test estimates and confidence intervals by lookback window.}
   \item{\code{performance_correlations()}}{Return a wide matrix of correlation estimates.}
-  \item{\code{correlation_reorder_matrix()}}{Order a correlation matrix by hierarchical clustering.}
 }
 }
 \examples{

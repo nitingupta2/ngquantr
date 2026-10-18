@@ -1,6 +1,6 @@
 # ngquantr
 
-`ngquantr` is a personal quantitative research package that combines reusable market-data helpers, SQL Server read/write utilities, return analytics, strategy simulations, and plotting themes.
+`ngquantr` is a personal quantitative research package that combines reusable market-data helpers, SQL Server read/write utilities, return analytics, strategy simulations, and financial plots. It builds on its sibling package [`nglib`](https://github.com/nitingupta2/nglib), which provides the ggplot2 themes, color scales, exploratory data analysis (EDA) plots, and small data helpers.
 
 The package is organized around a few common workflows:
 
@@ -8,22 +8,25 @@ The package is organized around a few common workflows:
 2. Download or derive security returns where needed.
 3. Simulate tactical allocation strategies and inspect their weights/returns.
 4. Write strategy returns, weights, and index series back to the database.
-5. Visualize performance, drawdowns, correlations, portfolio weights, and exploratory data summaries.
+5. Visualize performance, drawdowns, correlations, and portfolio weights (and, through `nglib`, exploratory data summaries).
 
 ## Installation
 
-From the package directory:
+`ngquantr` depends on `nglib`. Install it first from GitHub or a local clone, then install `ngquantr` from the package directory:
 
 ```r
+remotes::install_github("nitingupta2/nglib")   # or install.packages("../nglib", repos = NULL, type = "source")
 install.packages(".", repos = NULL, type = "source")
 library(ngquantr)
 ```
 
 ## Interactive Use
 
-`ngquantr` is designed for interactive quantitative research. Loading it attaches the common downstream workflow packages used by the package, including `tidyverse`, `tidyquant`, `dplyr`, `tidyr`, `purrr`, `magrittr`, `ggplot2`, `highcharter`, `scales`, `lubridate`, `timetk`, `rvest`, `glue`, `rlang`, `kableExtra`, and `ggridges`.
+`ngquantr` is designed for interactive quantitative research. Loading it attaches the common downstream workflow packages used by the package, including `nglib`, `tidyverse`, `tidyquant`, `dplyr`, `tidyr`, `purrr`, `magrittr`, `ggplot2`, `highcharter`, `scales`, `lubridate`, `timetk`, `rvest`, `glue`, `rlang`, `kableExtra`, and (through `nglib`) `ggridges`.
 
 That means common pipelines such as `%>%`, `full_join()`, `pivot_longer()`, `map()`, `ggplot()`, and `tq_get()` are available after `library(ngquantr)`. The tradeoff is a busier search path: some functions such as `filter()` and `lag()` are masked by data-analysis packages, and package startup can be slower. For this repo, the interactive workflow benefit is intentional.
+
+Because `nglib` is attached, its themes (`theme_quant()`, `set_theme_quant()`, `theme_poster()`), scales (`scale_color_quant()`, `scale_fill_quant()`, ...), palettes (`get_palettes()`, `plot_colors()`), EDA plots (`eda_plot_*()`, `plot_correlations_gg()`), and data helpers (`find_mode()`, `%notin%`, `change_na_to()`, `significant_digits()`, `pct_diff_lagging()`, ...) are available after `library(ngquantr)`. See `?nglib` for the full list.
 
 ## Database Setup
 

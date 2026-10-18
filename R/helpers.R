@@ -330,10 +330,10 @@ market_get_daily_returns <- function(symbol, symbolPrior = NA, startDownloadDate
 }
 
 
-# Returns a data frame of monthly returns in the format: Date, <colname_initial> with month end date,
+# Compounds daily returns into periods ending on the date returned by periodEndDate(DailyDate),
 # from a data frame containing daily returns in the format:
 # Date, <colname_initial> OR <colname_initial> with Date in rownames
-returns_monthly <- function(dfDailyReturns, removeNAs = T) {
+.returns_by_period <- function(dfDailyReturns, periodEndDate, removeNAs) {
 
     if(ncol(dfDailyReturns)==1L) {
         dfDailyReturns <- dfDailyReturns %>% rownames_to_column(var = "DailyDate")
@@ -344,40 +344,25 @@ returns_monthly <- function(dfDailyReturns, removeNAs = T) {
 
     cumreturn <- function(Z) {if(sum(is.na(Z))==length(Z)) return(NA) else return(prod(1L + Z, na.rm = T) - 1L)}
 
-    dfMonthlyReturns <- dfDailyReturns %>%
-        mutate(MonthlyDate = ceiling_date(DailyDate, "month") - days(1))  %>%
-        group_by(MonthlyDate) %>%
+    dfPeriodReturns <- dfDailyReturns %>%
+        mutate(PeriodDate = periodEndDate(DailyDate))  %>%
+        group_by(PeriodDate) %>%
         dplyr::summarise_if(is_bare_double, list(cumreturn)) %>%
-        dplyr::rename(Date = MonthlyDate)
+        dplyr::rename(Date = PeriodDate)
 
-    if(removeNAs) dfMonthlyReturns <- dfMonthlyReturns %>% drop_na()
+    if(removeNAs) dfPeriodReturns <- dfPeriodReturns %>% drop_na()
 
-    return(dfMonthlyReturns)
+    return(dfPeriodReturns)
 }
 
-# Returns a data frame of weekly returns in the format: Date, <colname_initial> with weekend Sunday date,
-# from a data frame containing daily returns in the format:
-# Date, <colname_initial> OR <colname_initial> with Date in rownames
+# Returns a data frame of monthly returns in the format: Date, <colname_initial> with month end date
+returns_monthly <- function(dfDailyReturns, removeNAs = T) {
+    .returns_by_period(dfDailyReturns, function(d) ceiling_date(d, "month") - days(1), removeNAs)
+}
+
+# Returns a data frame of weekly returns in the format: Date, <colname_initial> with weekend Sunday date
 returns_weekly <- function(dfDailyReturns, removeNAs = T) {
-
-    if(ncol(dfDailyReturns)==1L) {
-        dfDailyReturns <- dfDailyReturns %>% rownames_to_column(var = "DailyDate")
-    }
-    else {
-        colnames(dfDailyReturns)[1] <- "DailyDate"
-    }
-
-    cumreturn <- function(Z) {if(sum(is.na(Z))==length(Z)) return(NA) else return(prod(1L + Z, na.rm = T) - 1L)}
-
-    dfWeeklyReturns <- dfDailyReturns %>%
-        mutate(WeeklyDate = ceiling_date(DailyDate, "week"))  %>%
-        group_by(WeeklyDate) %>%
-        dplyr::summarise_if(is_bare_double, list(cumreturn)) %>%
-        dplyr::rename(Date = WeeklyDate)
-
-    if(removeNAs) dfWeeklyReturns <- dfWeeklyReturns %>% drop_na()
-
-    return(dfWeeklyReturns)
+    .returns_by_period(dfDailyReturns, function(d) ceiling_date(d, "week"), removeNAs)
 }
 
 
@@ -451,14 +436,6 @@ recession_intervals <- function(dfReturns, dfRecessions) {
               end = cumsum(runs$lengths)[which(runs$values)])
     dfRect <- tibble(date_from = dfRecessions$Date[l$start], date_to = dfRecessions$Date[l$end])
     return(dfRect)
-}
-
-# Reorder correlation matrix by hierarchical clustering
-correlation_reorder_matrix <- function(mCor) {
-    dd <- as.dist((1-mCor)/2)
-    hc <- hclust(dd)
-    mCor <- mCor[hc$order, hc$order]
-    return(mCor)
 }
 
 # Returns correlations of monthly returns of a given strategy with other strategies, in the given time frames
@@ -639,14 +616,6 @@ performance_latest <- function(dfDailyReturns, lPastYears=list('ALL'), ishtmlOut
 }
 
 
-# Returns the nearest number from raw number that is a multiple of m
-nearest_multiple <- function(rawNumber, m) {
-    remainder <- rawNumber %% m
-    nearestNumber <- ifelse((remainder + 1e-10) > (m/2), rawNumber + m - remainder, rawNumber - remainder)
-    return(as.integer(nearestNumber))
-}
-
-
 # Returns date breaks depending upon the span
 plot_date_breaks <- function(vDates) {
     firstYear <- lubridate::year(first(vDates))
@@ -720,33 +689,6 @@ futures_business_dates <- function(startDate, endDate) {
     bizdts <- dts[!(weekdts %in% c("Sat","Sun","Saturday","Sunday"))]               # exclude Saturdays & Sundays
     bizdts <- bizdts[!(lubridate::month(bizdts)==1 & lubridate::day(bizdts)==1)]    # exclude Jan 1
     return(as.character(as.Date(bizdts)))
-}
-
-#PRE: User-defined operator - x and y are vectors
-#POST: returns a logical vector of length(x) where x is not in y
-`%notin%` <- function(x, y) !(`%in%`(x, y))
-
-#PRE: x is a numeric vector with arbitrary number of decimal places
-#POST: returns a character vector with values upto d significant decimals
-significant_digits <- function(x, d=8) {
-    format(round(x, d), nsmall=d, scientific=F)
-}
-
-#PRE: x is a numeric or character/factor vector
-#POST: returns the value which has the highest frequency, i.e. mode
-find_mode <- function(x) {
-    ux <- unique(x)
-    ux[which.max(tabulate(match(x, ux)))]
-}
-
-#PRE: x is a numeric vector
-#POST: returns the k-period percent difference similar to quantmod::Delt function
-pct_diff_lagging <- function(x, k = 1) {
-    return(x/dplyr::lag(x, n = k) - 1)
-}
-
-pct_diff_leading <- function(x, k = 1) {
-    return(x/dplyr::lead(x, n = k) - 1)
 }
 
 #PRE: contract is of the form where last 6 digits are 201403

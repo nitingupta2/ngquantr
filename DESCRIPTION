@@ -1,10 +1,13 @@
 Package: ngquantr
 Type: Package
 Title: Nitin's Quantitative Research Library
-Version: 0.1.0
+Version: 0.2.0
 Author: Nitin Gupta
 Maintainer: Nitin Gupta <7339049+nitingupta2@users.noreply.github.com>
-Description: Frequently used functions for quantitative research, strategy simulation, data analysis, and custom plotting themes.
+Description: Frequently used functions for quantitative research, strategy
+    simulation, return analytics and financial plots. Plotting themes, color
+    scales, exploratory data analysis plots and small data helpers come from
+    'nglib', which is attached with this package.
 License: file LICENSE
 Encoding: UTF-8
 Depends:
@@ -20,10 +23,10 @@ Depends:
     magrittr,
     tidyquant,
     ggplot2,
+    nglib (>= 1.3.0),
     highcharter,
     scales,
     cowplot,
-    gplots,
     RODBC,
     jsonlite,
     lubridate,
@@ -31,13 +34,10 @@ Depends:
     rvest,
     glue,
     rlang,
-    kableExtra,
-    ggridges
+    kableExtra
 Imports:
     anytime,
     broom,
-    grDevices,
-    graphics,
     grid,
     keyring,
     PerformanceAnalytics,
@@ -47,7 +47,8 @@ Imports:
     stats,
     tseries,
     utils,
-    visdat,
     xts,
     zoo
+Remotes:
+    github::nitingupta2/nglib
 RoxygenNote: 7.3.2

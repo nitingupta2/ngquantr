@@ -49,14 +49,6 @@ plot_performance_gg <- function(dfReturns, dfRecessions=NULL, plotMainTitle=NA, 
         mutate(Security = factor(Security, levels = vStrategyNames)) %>%
         arrange(Date)
 
-    # dfDrawdowns <- dfReturns %>% as_tibble() %>%
-    #     mutate_if(is_bare_double, function(Z) suppressWarnings(as.vector(timeSeries::drawdowns(timeSeries::as.timeSeries(Z))))) %>%
-    #     mutate(Date = as.Date(Date)) %>%
-    #     gather(Security, Drawdown, -Date) %>%
-    #     mutate(Drawdown = as.numeric(Drawdown)) %>%
-    #     mutate(Security = factor(Security, levels = vStrategyNames)) %>%
-    #     arrange(Date)
-
     # plot cumulative returns
     plotPerf <- ggplot(dfCumReturns)
 
@@ -317,54 +309,4 @@ plot_yearly_rankings_gg <- function(dfReturns, outlineAsset=NA, plotCtr=NA) {
     }
 
     return(plotRanking)
-}
-
-# Plot Correlations
-##############################################################################################################
-plot_correlations_gg <- function(dfReturns, returnFrequency = c("monthly", "daily", "weekly"), outlineVar = NA, plotTitle = NULL) {
-
-    df <- dfReturns
-
-    if(is.null(plotTitle)) {
-        firstPerfDate <- as.Date(first(dfReturns$Date))
-        lastPerfDate <- as.Date(last(dfReturns$Date))
-        plotTitle <- str_to_title(glue::glue("Correlations of {returnFrequency[1]} Returns"))
-        plotTitle <- paste(plotTitle, "\n", format(firstPerfDate,"%b %Y"), "-", format(lastPerfDate,"%b %Y"))
-
-        df <- dfReturns %>% select(-Date)
-    }
-
-    mCor <- cor(df) %>%
-        round(digits = 2) %>%
-        correlation_reorder_matrix()
-
-    diag(mCor) <- NA
-
-    dfCor <- mCor %>%
-        tk_tbl(rename_index = "Var1") %>%
-        gather(Var2, CorVal, -Var1) %>%
-        mutate(Var1 = fct_inorder(Var1),
-               Var1 = fct_rev(Var1),
-               Var2 = factor(Var2, levels = levels(Var1)),
-               Var2 = fct_rev(Var2))
-
-    p <- ggplot(dfCor, aes(x = Var1, y = Var2, fill = CorVal)) +
-        geom_tile(color = "white") +
-        scale_fill_gradient2(name = NULL, low = "#D11141", mid = "#F8F5F5", high = "#00AEDB", midpoint = 0, limit = c(-1, 1)) +
-        labs(title = plotTitle, x = "", y = "") +
-        theme_minimal() +
-        theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) +
-        theme(plot.title=element_text(hjust = 0.5, vjust = 1, size=12)) +
-        coord_fixed() +
-        geom_text(aes(Var1, Var2, label = ifelse(is.na(CorVal), "", CorVal)), color = "black", size = 3)
-
-    if(!is.na(outlineVar) & outlineVar %in% as.character(dfCor$Var1)) {
-        dfOutline <- dfCor %>% dplyr::filter(Var1 == outlineVar)
-
-        p <- p + geom_tile(data = dfOutline, aes(x = Var2, y = Var1, group = Var1), color = "black", size = 0.75) +
-            geom_tile(data = dfOutline, aes(x = Var1, y = Var2, group = Var2), color = "black", size = 0.75) +
-            geom_text(aes(Var1, Var2, label = CorVal), color = "black", size = 3)
-    }
-
-    return(p)
 }

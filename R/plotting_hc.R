@@ -1,3 +1,8 @@
+# Custom highcharter theme
+hc_theme_quant <- hc_theme_merge(hc_theme_smpl(),
+                                 hc_theme(title = list(align = "center", style = list(fontSize = 18))))
+
+
 # Plot interactive Yearly Returns chart
 plot_yearly_rankings_hc <- function(dfReturns, outlineAsset = NA) {
     dfCalReturns <- returns_calendar(dfReturns)

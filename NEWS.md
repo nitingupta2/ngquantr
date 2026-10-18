@@ -1,0 +1,26 @@
+# ngquantr 0.2.0
+
+* ngquantr now depends on its sibling package 'nglib' (>= 1.3.0), which is
+  attached with it. The following were removed from ngquantr because 'nglib'
+  provides them under the same names, usually with more features:
+  * Themes: `theme_quant()`, `set_theme_quant()`, `theme_poster()`,
+    `set_theme_poster()`, `update_font_defaults()`.
+  * Palettes and scales: `get_palettes()`, `quant_pal()`, `test_pal()`,
+    `plot_colors()`, `convert_mm_to_pts()`, `scale_color_quant()`,
+    `scale_fill_quant()`, `scale_color_quant_manual()`,
+    `scale_fill_quant_manual()`.
+  * EDA plots: all `eda_plot_*()` functions and `plot_correlations_gg()`.
+  * Data helpers: `find_mode()`, `find_most_common_value()`, `%notin%`,
+    `change_na_to()`, `change_na_to_most_common_value()`,
+    `median_by_grouping()`, `most_common_value_by_grouping()`,
+    `significant_digits()`, `pct_diff_lagging()`, `pct_diff_leading()`,
+    `nearest_multiple()`, `correlation_reorder_matrix()`.
+* `plot_correlations_gg()` (now from 'nglib') ignores non-numeric columns,
+  including `Date`, and uses pairwise-complete observations.
+* `eda_plot_heatmap()` (now from 'nglib') greys out cells with fewer than 10
+  rows; use `minCount = 1` for the previous coloring.
+* Removed the unused `snapshot_field()` and `snapshot_trade_time()`, which
+  only served a commented-out version of `market_snapshot()`.
+* 'gplots', 'ggridges', 'visdat', 'grDevices' and 'graphics' are no longer
+  direct dependencies ('ggridges' is still attached through 'nglib').
+* The maintainer email is now the GitHub noreply address.
