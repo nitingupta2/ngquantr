@@ -14,6 +14,8 @@
   legend still shows or hides both of its lines.
 * Every non-base dependency in DESCRIPTION now has a minimum version, set to
   the version this release was tested with.
+* Requires 'nglib' >= 1.4.0, and with it R >= 4.2.0 (was 4.1.0) and
+  'purrr' >= 1.3.0, matching nglib's own requirements.
 
 # ngquantr 1.3.0
 
