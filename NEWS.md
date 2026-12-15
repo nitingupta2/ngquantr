@@ -4,6 +4,16 @@
   `MarketCap` is Yahoo's `netAssets`, falling back to `marketCap` (stocks and
   crypto), and `Yield` is Yahoo's `dividendYield` instead of
   `trailingAnnualDividendYield`, which Yahoo mostly leaves empty for funds.
+* Works with 'highcharter' 12.6.0, which is now the minimum version. Under it
+  ngquantr failed to load, because `hc_theme_smpl()` was removed; the
+  highcharter theme now uses `hc_theme("smpl")`, and `plot_performance_hc()`
+  uses `hc_yAxis()` in place of the removed `hc_yAxis_multiples()`.
+* `plot_performance_hc()` no longer links each drawdown series to its
+  cumulative-return series, because Highcharts 12 rebased the linked drawdowns
+  as percentages, showing values such as -5000%. Clicking a strategy in the
+  legend still shows or hides both of its lines.
+* Every non-base dependency in DESCRIPTION now has a minimum version, set to
+  the version this release was tested with.
 
 # ngquantr 1.3.0
 

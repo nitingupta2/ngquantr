@@ -1,5 +1,5 @@
 # Custom highcharter theme
-hc_theme_quant <- hc_theme_merge(hc_theme_smpl(),
+hc_theme_quant <- hc_theme_merge(hc_theme("smpl"),
                                  hc_theme(title = list(align = "center", style = list(fontSize = 18))))
 
 
@@ -466,7 +466,7 @@ plot_performance_hc <- function(dfReturns, dfRecessions = NULL,
 
     hcplot <- highchart(type = "chart") %>%
         hc_chart(zoomType = "x") %>%
-        hc_yAxis_multiples(
+        hc_yAxis(
             list(top = "0%", height = "70%", type = "logarithmic",
                  title = list(text = "Growth of $100"), labels = list(format = "${value}"),
                  opposite = FALSE, showFirstLabel = FALSE),
@@ -483,16 +483,24 @@ plot_performance_hc <- function(dfReturns, dfRecessions = NULL,
         hc_title(text = plotTitle) %>%
         hc_legend(enabled = TRUE)
 
+    # Show or hide a strategy's drawdowns with its cumulative returns from the legend.
+    # The drawdowns are not linkedTo the returns series because Highcharts 12 passes the
+    # returns' compare = "percent" on to linked series, which would rebase the drawdowns.
+    toggleDrawdowns <- function(method) {
+        JS(glue::glue("function() {{ var dd = this.chart.get(this.options.id.replace(/_perf$/, '_dd')); if (dd) dd.{method}(); }}"))
+    }
+
     # Add cumulative returns series
     for (i in seq_along(vStrategyNames)) {
         strategyName <- vStrategyNames[i]
         hcplot <- hcplot %>% hc_add_series(
             xtCumReturns[, strategyName],
-            yAxis = 0, name = strategyName,
+            yAxis = 0, name = strategyName, color = vColors[i],
             tooltip = list(pointFormat = pointFormatter_perf),
             id = glue::glue("{strategyName}_perf"),
             compare = "percent", compareBase = 100,
-            marker = list(enabled = FALSE)
+            marker = list(enabled = FALSE),
+            events = list(show = toggleDrawdowns("show"), hide = toggleDrawdowns("hide"))
         )
     }
 
@@ -501,10 +509,10 @@ plot_performance_hc <- function(dfReturns, dfRecessions = NULL,
         strategyName <- vStrategyNames[i]
         hcplot <- hcplot %>% hc_add_series(
             xtDrawdowns[, strategyName],
-            yAxis = 1, name = strategyName,
+            yAxis = 1, name = strategyName, color = vColors[i],
             tooltip = list(pointFormat = pointFormatter_dd),
             id = glue::glue("{strategyName}_dd"),
-            linkedTo = glue::glue("{strategyName}_perf"),
+            showInLegend = FALSE,
             marker = list(enabled = FALSE)
         )
     }
