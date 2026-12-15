@@ -6,7 +6,7 @@ utils::globalVariables(c(
     "Depth", "Downside", "Drawdown", "Excess", "ExcessReturn", "High", "ID",
     "IndexClose", "IndexDate", "IndexHigh", "IndexLow", "IndexValue", "Last",
     "Lev2X", "LeveragedID", "LeveragedWeight", "LogReturn", "Lookbacks",
-    "Low", "MARGIN", "Margin", "MarketCap", "MonthlyDate", "MonthlyReturn",
+    "Low", "MARGIN", "Margin", "MarketCap", "MonthlyDate", "MonthlyReturn", "NetAssets",
     "Numeric.Delivery.Month", "Open", "Open.Interest", "OpenInterest", "PE",
     "Peak", "PeakDate", "PeriodDate", "PortfolioDate", "PortfolioReturn",
     "PriceAdjClose", "PriceClose", "PriceHigh", "PriceLow", "PriceOpen", "Ra",

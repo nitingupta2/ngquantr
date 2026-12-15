@@ -1,3 +1,10 @@
+# ngquantr 1.4.0
+
+* `market_snapshot()` fills `MarketCap` and `Yield` for ETFs and mutual funds.
+  `MarketCap` is Yahoo's `netAssets`, falling back to `marketCap` (stocks and
+  crypto), and `Yield` is Yahoo's `dividendYield` instead of
+  `trailingAnnualDividendYield`, which Yahoo mostly leaves empty for funds.
+
 # ngquantr 1.3.0
 
 * ngquantr now depends on its sibling package 'nglib' (>= 1.3.0), which is
