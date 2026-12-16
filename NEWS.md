@@ -16,6 +16,12 @@
   the version this release was tested with.
 * Requires 'nglib' >= 1.4.0, and with it R >= 4.2.0 (was 4.1.0) and
   'purrr' >= 1.3.0, matching nglib's own requirements.
+* Labels in the highcharter plots (`*_hc()`) are larger and no longer depend
+  on the page. Highcharts 12 sizes text relative to the page's root font, so
+  in R Markdown and Shiny pages (root font 10px) axis labels had shrunk to
+  8px and correlation and ranking box labels to 7px. Labels, axis titles,
+  legends, tooltips and range-selector buttons are now 13px and titles 20px
+  everywhere. `hc_theme_quant` uses the same sizes.
 
 # ngquantr 1.3.0
 

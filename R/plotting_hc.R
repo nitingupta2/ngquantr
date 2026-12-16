@@ -1,5 +1,31 @@
+# Label sizes in pixels. Highcharts 12 sizes text relative to the page's root font
+# (em/rem), which shrinks every label on pages with a small root font, such as
+# R Markdown and Shiny pages where Bootstrap 3 sets it to 10px.
+.hc_label_style <- list(style = list(fontSize = "13px"))
+.hc_theme_labels <- hc_theme(
+    chart = list(style = list(fontSize = "14px")),
+    title = list(style = list(fontSize = "20px")),
+    subtitle = list(style = list(fontSize = "14px")),
+    caption = list(style = list(fontSize = "13px")),
+    xAxis = list(labels = .hc_label_style, title = .hc_label_style),
+    yAxis = list(labels = .hc_label_style, title = .hc_label_style),
+    colorAxis = list(labels = .hc_label_style),
+    legend = list(itemStyle = list(fontSize = "13px")),
+    tooltip = list(style = list(fontSize = "13px")),
+    plotOptions = list(series = list(dataLabels = .hc_label_style)),
+    rangeSelector = list(buttonTheme = .hc_label_style,
+                         inputStyle = list(fontSize = "13px"),
+                         labelStyle = list(fontSize = "13px"))
+)
+
+# Applies the label sizes on top of the session's highcharter theme
+.hc_readable <- function(hc) {
+    theme <- getOption("highcharter.theme")
+    hc_add_theme(hc, if (is.null(theme)) .hc_theme_labels else hc_theme_merge(theme, .hc_theme_labels))
+}
+
 # Custom highcharter theme
-hc_theme_quant <- hc_theme_merge(hc_theme("smpl"),
+hc_theme_quant <- hc_theme_merge(hc_theme("smpl"), .hc_theme_labels,
                                  hc_theme(title = list(align = "center", style = list(fontSize = 18))))
 
 
@@ -37,7 +63,8 @@ plot_yearly_rankings_hc <- function(dfReturns, outlineAsset = NA) {
         hc_tooltip(pointFormat = tooltip_format, headerFormat = "") %>%
         hc_yAxis(title = list(text = "")) %>%
         hc_title(text = "Yearly Return Rankings") %>%
-        hc_legend(enabled = FALSE)
+        hc_legend(enabled = FALSE) %>%
+        .hc_readable()
 }
 
 
@@ -79,7 +106,8 @@ plot_portfolio_weights_hc <- function(dfWeights, plotTitle = "Portfolio Weights"
         hc_xAxis(type = "datetime", title = list(text = "")) %>%
         hc_yAxis(labels = list(format = "{value}%"), opposite = FALSE, showFirstLabel = FALSE) %>%
         hc_tooltip(pointFormat = tooltip_format, shared = TRUE, backgroundColor = "#D3D3D3") %>%
-        hc_title(text = plotTitle)
+        hc_title(text = plotTitle) %>%
+        .hc_readable()
 }
 
 
@@ -145,7 +173,8 @@ plot_correlations_hc <- function(dfReturns, returnFrequency = c("monthly", "dail
         hc_caption(text = plotCaption, align = "center") %>%
         hc_legend(align = "right", layout = "vertical", verticalAlign = "middle") %>%
         hc_plotOptions(series = list(dataLabels = list(enabled = TRUE, formatter = pointFormatter))) %>%
-        hc_tooltip(formatter = tooltipFormatter)
+        hc_tooltip(formatter = tooltipFormatter) %>%
+        .hc_readable()
 }
 
 
@@ -170,7 +199,8 @@ plot_correlation_confidence_intervals_hc <- function(dfCor, plotTitle = "Correla
         hc_yAxis(title = list(text = "Correlation")) %>%
         hc_tooltip(shared = TRUE, split = FALSE, useHTML = TRUE, crosshairs = TRUE, valueDecimals = 2, headerFormat = "{point.key}<br>") %>%
         hc_chart(inverted = TRUE) %>%
-        hc_title(text = plotTitle)
+        hc_title(text = plotTitle) %>%
+        .hc_readable()
 }
 
 
@@ -204,7 +234,7 @@ plot_rolling_excess_returns_hc <- function(dfReturns, dfRecessions=NULL, coreStr
     if(!is.null(dfRecessions)) {
         hcplot <- plot_add_recessions_hc(hcplot, dfExcessReturns, dfRecessions)
     }
-    hcplot
+    .hc_readable(hcplot)
 }
 
 hc_tooltip_sorted <- function(hc, ...) {
@@ -294,7 +324,7 @@ plot_lines_hc <- function(dfIndicators, dfRecessions = NULL, palette_name = "wit
     if(!is.null(dfRecessions)) {
         hcplot <- plot_add_recessions_hc(hcplot, dfIndicators, dfRecessions)
     }
-    hcplot
+    .hc_readable(hcplot)
 }
 
 
@@ -382,7 +412,7 @@ plot_returns_hc <- function(dfReturns, dfRecessions = NULL, returnFrequency = c(
     if(!is.null(dfRecessions)) {
         hcplot <- plot_add_recessions_hc(hcplot, dfReturns, dfRecessions)
     }
-    hcplot
+    .hc_readable(hcplot)
 }
 
 
@@ -523,7 +553,7 @@ plot_performance_hc <- function(dfReturns, dfRecessions = NULL,
         hcplot <- plot_add_recessions_hc(hcplot, dfReturns, dfRecessions)
     }
 
-    hcplot
+    .hc_readable(hcplot)
 }
 
 
