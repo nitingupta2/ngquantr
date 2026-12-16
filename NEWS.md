@@ -20,7 +20,7 @@
   on the page. Highcharts 12 sizes text relative to the page's root font, so
   in R Markdown and Shiny pages (root font 10px) axis labels had shrunk to
   8px and correlation and ranking box labels to 7px. Labels, axis titles,
-  legends, tooltips and range-selector buttons are now 13px (12px in
+  legends, tooltips and range-selector buttons are now 13px (11px in
   `plot_correlations_hc()` and `plot_correlation_confidence_intervals_hc()`)
   and titles 20px everywhere. `hc_theme_quant` uses the same sizes.
 

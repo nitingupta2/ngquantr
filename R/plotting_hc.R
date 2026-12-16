@@ -178,7 +178,7 @@ plot_correlations_hc <- function(dfReturns, returnFrequency = c("monthly", "dail
         hc_legend(align = "right", layout = "vertical", verticalAlign = "middle") %>%
         hc_plotOptions(series = list(dataLabels = list(enabled = TRUE, formatter = pointFormatter))) %>%
         hc_tooltip(formatter = tooltipFormatter) %>%
-        .hc_readable(labelSize = 12)
+        .hc_readable(labelSize = 11)
 }
 
 
@@ -204,7 +204,7 @@ plot_correlation_confidence_intervals_hc <- function(dfCor, plotTitle = "Correla
         hc_tooltip(shared = TRUE, split = FALSE, useHTML = TRUE, crosshairs = TRUE, valueDecimals = 2, headerFormat = "{point.key}<br>") %>%
         hc_chart(inverted = TRUE) %>%
         hc_title(text = plotTitle) %>%
-        .hc_readable(labelSize = 12)
+        .hc_readable(labelSize = 11)
 }
 
 
