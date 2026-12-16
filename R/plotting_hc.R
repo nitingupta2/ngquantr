@@ -1,31 +1,35 @@
 # Label sizes in pixels. Highcharts 12 sizes text relative to the page's root font
 # (em/rem), which shrinks every label on pages with a small root font, such as
 # R Markdown and Shiny pages where Bootstrap 3 sets it to 10px.
-.hc_label_style <- list(style = list(fontSize = "13px"))
-.hc_theme_labels <- hc_theme(
-    chart = list(style = list(fontSize = "14px")),
-    title = list(style = list(fontSize = "20px")),
-    subtitle = list(style = list(fontSize = "14px")),
-    caption = list(style = list(fontSize = "13px")),
-    xAxis = list(labels = .hc_label_style, title = .hc_label_style),
-    yAxis = list(labels = .hc_label_style, title = .hc_label_style),
-    colorAxis = list(labels = .hc_label_style),
-    legend = list(itemStyle = list(fontSize = "13px")),
-    tooltip = list(style = list(fontSize = "13px")),
-    plotOptions = list(series = list(dataLabels = .hc_label_style)),
-    rangeSelector = list(buttonTheme = .hc_label_style,
-                         inputStyle = list(fontSize = "13px"),
-                         labelStyle = list(fontSize = "13px"))
-)
+.hc_theme_labels <- function(labelSize = 13) {
+    size <- paste0(labelSize, "px")
+    labelStyle <- list(style = list(fontSize = size))
+    hc_theme(
+        chart = list(style = list(fontSize = paste0(labelSize + 1, "px"))),
+        title = list(style = list(fontSize = "20px")),
+        subtitle = list(style = list(fontSize = "14px")),
+        caption = list(style = list(fontSize = size)),
+        xAxis = list(labels = labelStyle, title = labelStyle),
+        yAxis = list(labels = labelStyle, title = labelStyle),
+        colorAxis = list(labels = labelStyle),
+        legend = list(itemStyle = list(fontSize = size)),
+        tooltip = list(style = list(fontSize = size)),
+        plotOptions = list(series = list(dataLabels = labelStyle)),
+        rangeSelector = list(buttonTheme = labelStyle,
+                             inputStyle = list(fontSize = size),
+                             labelStyle = list(fontSize = size))
+    )
+}
 
 # Applies the label sizes on top of the session's highcharter theme
-.hc_readable <- function(hc) {
+.hc_readable <- function(hc, labelSize = 13) {
+    labels <- .hc_theme_labels(labelSize)
     theme <- getOption("highcharter.theme")
-    hc_add_theme(hc, if (is.null(theme)) .hc_theme_labels else hc_theme_merge(theme, .hc_theme_labels))
+    hc_add_theme(hc, if (is.null(theme)) labels else hc_theme_merge(theme, labels))
 }
 
 # Custom highcharter theme
-hc_theme_quant <- hc_theme_merge(hc_theme("smpl"), .hc_theme_labels,
+hc_theme_quant <- hc_theme_merge(hc_theme("smpl"), .hc_theme_labels(),
                                  hc_theme(title = list(align = "center", style = list(fontSize = 18))))
 
 
@@ -174,7 +178,7 @@ plot_correlations_hc <- function(dfReturns, returnFrequency = c("monthly", "dail
         hc_legend(align = "right", layout = "vertical", verticalAlign = "middle") %>%
         hc_plotOptions(series = list(dataLabels = list(enabled = TRUE, formatter = pointFormatter))) %>%
         hc_tooltip(formatter = tooltipFormatter) %>%
-        .hc_readable()
+        .hc_readable(labelSize = 12)
 }
 
 
@@ -200,7 +204,7 @@ plot_correlation_confidence_intervals_hc <- function(dfCor, plotTitle = "Correla
         hc_tooltip(shared = TRUE, split = FALSE, useHTML = TRUE, crosshairs = TRUE, valueDecimals = 2, headerFormat = "{point.key}<br>") %>%
         hc_chart(inverted = TRUE) %>%
         hc_title(text = plotTitle) %>%
-        .hc_readable()
+        .hc_readable(labelSize = 12)
 }
 
 
