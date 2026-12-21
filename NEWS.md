@@ -1,3 +1,11 @@
+# ngquantr 1.5.0
+
+* Requires 'nglib' >= 1.5.0 (was 1.4.0), so its new EDA plots
+  `eda_plot_rate()`, `eda_plot_density_by_class()` and `eda_plot_trend()` are
+  available after `library(ngquantr)`, along with its corrected
+  `eda_plot_stacked_bar()` proportions. All other dependencies were already at
+  their current releases.
+
 # ngquantr 1.4.0
 
 * `market_snapshot()` fills `MarketCap` and `Yield` for ETFs and mutual funds.
