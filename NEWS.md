@@ -1,3 +1,9 @@
+# ngquantr 1.6.0
+
+* Requires 'nglib' >= 1.6.0 (was 1.5.0), so its new `eda_plot_composition()`,
+  and the `feature_cat` argument of `eda_plot_trend()` that draws one line per
+  category, are available after `library(ngquantr)`.
+
 # ngquantr 1.5.0
 
 * Requires 'nglib' >= 1.5.0 (was 1.4.0), so its new EDA plots
